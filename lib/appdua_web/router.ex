@@ -18,6 +18,15 @@ defmodule AppduaWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+
+    # Routes for the Radio resource with LiveView
+    live "/radios", RadioLive.Index, :index
+    live "/radios/new", RadioLive.Form, :new
+    # live "/radios/:id", RadioLive.Show, :show
+    live "/radios/:id/edit", RadioLive.Form, :edit
+
+    # This route is for the show action that does not use LiveView
+    get "/radios/:id", RadioController, :show
   end
 
   # Other scopes may use custom stacks.
